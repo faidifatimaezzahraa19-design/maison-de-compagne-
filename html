@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison de Campagne - Ferme Pédagogique & Team Building</title>
+    <!-- Intégration des icônes Google Font et FontAwesome pour les réseaux sociaux -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CHARTE GRAPHIQUE & VARIABLES --- */
+        :root {
+            --primary-color: #1b4332; /* Vert forêt (votre logo) */
+            --secondary-color: #2d6a4f; /* Vert herbe */
+            --bg-light: #f8f9fa; /* Fond clair */
+            --accent-color: #d8f3dc; /* Vert très clair / crème */
+            --text-dark: #212529; /* Texte principal */
+            --text-light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+
+        /* --- EN-TÊTE & NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Remplacer par l'URL de votre logo sans fond */
+        .logo img {
+            height: 40px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        .btn-cta {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* --- SECTION HERO (ACCUEIL) --- */
+        .hero {
+            height: 100vh;
+            /* Remplacer par une belle image de votre domaine */
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        /* --- STYLES SECTIONS COMMUNS --- */
+        section {
+            padding: 80px 10% 60px 10%;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            margin: 10px auto 0 auto;
+        }
+
+        /* --- PRESENTATION --- */
+        .presentation {
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .presentation p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        /* --- SERVICES --- */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* --- ACTIVITES & GALERIE --- */
+        .activites {
+            background-color: var(--bg-light);
+        }
+
+        .galerie {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .galerie-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .galerie-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .galerie-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .galerie-desc {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+        }
+
+        /* --- CONTACT --- */
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            color: var(--secondary-color);
+        }
+
+        .social-links {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        form input, form textarea {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        form button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        form button:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* --- BOUTON WHATSAPP FLOTTANT --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE MOBILE --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 10px;
+            }
+            nav ul {
+                gap: 12px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 60px 5% 40px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BARRE DE NAVIGATION -->
+    <header>
+        <div class="logo">
+            <!-- Optionnel: <img src="logo.png" alt="Logo"> -->
+            🌾 Maison de Campagne
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#presentation">Présentation</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#activites">Activités</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="btn-cta">Réserver</a>
+    </header>
+
+    <!-- ACCUEIL (HERO) -->
+    <section id="accueil" class="hero">
+        <h1>Évadez-vous au cœur de la nature</h1>
+        <p>Team Building, Séminaires & Ferme Pédagogique éco-responsable.</p>
+        <a href="#services" class="btn-cta" style="background-color: var(--secondary-color);">Découvrir nos offres</a>
+    </section>
+
+    <!-- PRESENTATION -->
+    <section id="presentation" class="presentation">
+        <h2>Qui sommes-nous ?</h2>
+        <p>Bienvenue à la <strong>Maison de Campagne</strong>, un havre de paix conçu pour reconnecter l'humain avec la nature. Alliant le charme de la ruralité et la modernité de nos infrastructures, notre domaine est l'endroit idéal pour s'écarter du quotidien. Que vous soyez une entreprise à la recherche de cohésion ou un particulier curieux d'apprendre, nous vous ouvrons nos portes pour une expérience authentique et ressourçante.</p>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+        <h2>Nos Services</h2>
+        <div class="services-container">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <i class="fa-solid fa-briefcase"></i>
+                <h3>Team Building & Séminaires</h3>
+                <p>Renforcez la cohésion de vos équipes dans un cadre verdoyant. Ateliers sur-mesure, salles équipées et activités collaboratives pour stimuler le bien-être.</p>
+            </div>
+            <!-- Service 2 -->
+            <div class="service-card">
+                <i class="fa-solid fa-cow"></i>
+                <h3>Ferme Pédagogique</h3>
+                <p>Un espace de découverte pour petits et grands. Rencontrez nos animaux, visitez notre potager éco-responsable et participez aux ateliers de sensibilisation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIVITES / GALERIE -->
+    <section id="activites" class="activites">
+        <h2>Nos Activités en Images</h2>
+        <div class="galerie">
+            <div class="galerie-item">
+                <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb18865?q=80&w=600" alt="Atelier Nature">
+                <div class="galerie-desc">Ateliers & Permaculture</div>
+            </div>
+            <div class="galerie-item">
+                <img src="https://images.unsplash.com/photo-1516600118166-319b4b1c28c3?q=80&w=600" alt="Animaux de la ferme">
+                <div class="galerie-desc">Rencontre avec les animaux</div>
+            </div>
+            <div class="galerie-item">
+                <img src="https://images.unsplash.com/photo-1542744094-3a31f103e35f?q=80&w=600" alt="Team Building">
+                <div class="galerie-desc">Activités d'équipe</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>Contactez-nous</h2>
+        <div class="contact-content">
+            <!-- Informations de Contact -->
+            <div class="contact-info">
+                <h3>Restons en contact</h3>
+                <p><i class="fa-solid fa-location-dot"></i> 123 Route de la Ferme, 75000 Campagne</p>
+                <p><i class="fa-solid fa-phone"></i> +33 6 00 00 00 00</p>
+                <p><i class="fa-solid fa-envelope"></i> contact@maisondecampagne.com</p>
+                
+                <!-- Réseaux Sociaux -->
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <!-- Remplacez par le lien de votre site web ou page Facebook si besoin -->
+                    <a href="#" target="_blank"><i class="fa-solid fa-globe"></i></a>
+                </div>
+            </div>
+
+            <!-- Formulaire -->
+            <form action="#" method="POST">
+                <input type="text" name="name" placeholder="Votre Nom complet" required>
+                <input type="email" name="email" placeholder="Votre Adresse Email" required>
+                <textarea name="message" rows="5" placeholder="Votre Message (Réservation, demande d'information...)" required></textarea>
+                <button type="submit">Envoyer la demande</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- BOUTON WHATSAPP FLOTTANT (Remplacer le numéro après phone=) -->
+    <a href="https://api.whatsapp.com/send?phone=33600000000&text=Bonjour,%20je%20souhaite%20avoir%20des%20informations%20sur%20la%20Maison%20de%20Campagne." class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        <p>&copy; 2026 Maison de Campagne. Tous droits réservés.</p>
+    </footer>
+
+</body>
+</html>
